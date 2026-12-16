@@ -1,0 +1,470 @@
+{
+  "generator": "tool/make_art.py",
+  "count": 90,
+  "conventions": {
+    "px_per_dp": "board sprites are drawn at 3 px per dp (192 px tile = 64 dp)",
+    "floor_<terrace>.png": "192x316 sheet: plain tile y 0..158, alternate tile y 158..316; opaque",
+    "standing objects": "planter, table, table_reserved, hatch, dessert_bar are 192x240; the tile footprint is the bottom 192x158 (y 82..240): draw at (tileLeft, tileTop - 82 px@3x). puddle.png is 192x158 = exactly the tile",
+    "table top centre": "(96, 148) in table.png; seat a guest by putting guest bottom-centre (72,168) at table (96, 150) and drawing the guest BEFORE the table",
+    "juno_<apron>.png": "288x192 = 2 frames (walk A, walk B) of 144x192 side by side; facing RIGHT (flip x for left); feet / ground contact at (60, 184) in each frame; tray centre at (108, 72)",
+    "guest_<n>.png": "144x168, facing front; neck at (72, 100); vip_bowtie.png is a 144x168 overlay drawn on top of any guest at the same origin",
+    "cat.png": "288x120 = 2 frames of 144x120 (sit, hop), facing right; ground at (72, 112)",
+    "icons/*.png": "96x96 teal stroke on transparent (tintable)",
+    "dish_<id>.png / plate.png / quick_cup.png": "96x96, object resting at bottom-centre (48, ~84)",
+    "pass_bg.png": "1080x1920 opaque; rails at y 499 (26 %) and 1190 (62 %); heat-lamp glow at top",
+    "receipt_edge.png": "360x18 paper zig-zag (18 px teeth), tiles horizontally, teeth point down",
+    "string_lights.png": "600x80, tiles horizontally (wire period 300 px)"
+  },
+  "files": [
+    {
+      "file": "bus.png",
+      "width": 240,
+      "height": 150
+    },
+    {
+      "file": "cat.png",
+      "width": 288,
+      "height": 120
+    },
+    {
+      "file": "clip.png",
+      "width": 90,
+      "height": 60
+    },
+    {
+      "file": "dessert_bar.png",
+      "width": 192,
+      "height": 240
+    },
+    {
+      "file": "dish_cake.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "dish_croissant.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "dish_fruitCup.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "dish_noodles.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "dish_soup.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "dish_toast.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "floor_bakery.png",
+      "width": 192,
+      "height": 316
+    },
+    {
+      "file": "floor_fountain.png",
+      "width": 192,
+      "height": 316
+    },
+    {
+      "file": "floor_garden.png",
+      "width": 192,
+      "height": 316
+    },
+    {
+      "file": "floor_harbor.png",
+      "width": 192,
+      "height": 316
+    },
+    {
+      "file": "grain.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "guest_0.png",
+      "width": 144,
+      "height": 168
+    },
+    {
+      "file": "guest_1.png",
+      "width": 144,
+      "height": 168
+    },
+    {
+      "file": "guest_2.png",
+      "width": 144,
+      "height": 168
+    },
+    {
+      "file": "guest_3.png",
+      "width": 144,
+      "height": 168
+    },
+    {
+      "file": "guest_4.png",
+      "width": 144,
+      "height": 168
+    },
+    {
+      "file": "guest_5.png",
+      "width": 144,
+      "height": 168
+    },
+    {
+      "file": "hatch.png",
+      "width": 192,
+      "height": 240
+    },
+    {
+      "file": "icons/back.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/bean.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/bus.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/cat.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/chalk.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/cup.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/dessert.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/dish_cake.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/dish_croissant.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/dish_fruitCup.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/dish_noodles.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/dish_soup.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/dish_toast.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/key.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/lights.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/motion.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/music.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/padlock.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/pause.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/pin.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/puddle.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/sachet.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/saucer.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/sound.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/table.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/vibration.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "icons/vip.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "juno_butter.png",
+      "width": 288,
+      "height": 192
+    },
+    {
+      "file": "juno_gingham.png",
+      "width": 288,
+      "height": 192
+    },
+    {
+      "file": "juno_night.png",
+      "width": 288,
+      "height": 192
+    },
+    {
+      "file": "juno_sachet.png",
+      "width": 288,
+      "height": 192
+    },
+    {
+      "file": "juno_teal.png",
+      "width": 288,
+      "height": 192
+    },
+    {
+      "file": "juno_tomato.png",
+      "width": 288,
+      "height": 192
+    },
+    {
+      "file": "logo.png",
+      "width": 1200,
+      "height": 400
+    },
+    {
+      "file": "pass_bg.png",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "file": "planter.png",
+      "width": 192,
+      "height": 240
+    },
+    {
+      "file": "plate.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "puddle.png",
+      "width": 192,
+      "height": 158
+    },
+    {
+      "file": "quick_cup.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "receipt_edge.png",
+      "width": 360,
+      "height": 18
+    },
+    {
+      "file": "sachet_bakery.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_bus6.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_cat_friend.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_cups10.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_first_plate.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_fountain.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_full_tray.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_garden.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_harbor.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_kitted.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_night1000.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_no_huffs.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_regular7.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_saucers129.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_saucers30.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_streak5.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_streak8.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "sachet_vip10.png",
+      "width": 180,
+      "height": 240
+    },
+    {
+      "file": "string_lights.png",
+      "width": 600,
+      "height": 80
+    },
+    {
+      "file": "table.png",
+      "width": 192,
+      "height": 240
+    },
+    {
+      "file": "table_reserved.png",
+      "width": 192,
+      "height": 240
+    },
+    {
+      "file": "ticket_back.png",
+      "width": 300,
+      "height": 500
+    },
+    {
+      "file": "ticket_bakery.png",
+      "width": 240,
+      "height": 180
+    },
+    {
+      "file": "ticket_fountain.png",
+      "width": 240,
+      "height": 180
+    },
+    {
+      "file": "ticket_garden.png",
+      "width": 240,
+      "height": 180
+    },
+    {
+      "file": "ticket_harbor.png",
+      "width": 240,
+      "height": 180
+    },
+    {
+      "file": "tin.png",
+      "width": 900,
+      "height": 900
+    },
+    {
+      "file": "vip_bowtie.png",
+      "width": 144,
+      "height": 168
+    }
+  ]
+}

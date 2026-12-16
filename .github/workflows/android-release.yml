@@ -1,0 +1,88 @@
+name: Android Release Build
+
+# Builds a signed release APK and AAB on every push and on demand.
+# The keystore never lives in the repo — it is decoded at runtime from a
+# base64 GitHub Secret and deleted before the job ends. Secrets are passed via
+# the environment only and are never printed to the logs.
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build signed APK & AAB
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          # Pinned to the version the game is tested with locally. Bump it on
+          # purpose (and update android/ Gradle settings to match the new
+          # Flutter template) rather than letting "latest" break the build.
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+
+      - name: Show toolchain versions
+        run: flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Decode keystore from secret
+        env:
+          SAUCERLINE_KEYSTORE_BASE64: ${{ secrets.SAUCERLINE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$SAUCERLINE_KEYSTORE_BASE64" ]; then
+            echo "::error::Missing secret SAUCERLINE_KEYSTORE_BASE64."
+            exit 1
+          fi
+          echo "$SAUCERLINE_KEYSTORE_BASE64" | base64 --decode > android/app/saucerline-upload.jks
+
+      - name: Create key.properties
+        env:
+          SAUCERLINE_STORE_PASSWORD: ${{ secrets.SAUCERLINE_STORE_PASSWORD }}
+          SAUCERLINE_KEY_ALIAS: ${{ secrets.SAUCERLINE_KEY_ALIAS }}
+          SAUCERLINE_KEY_PASSWORD: ${{ secrets.SAUCERLINE_KEY_PASSWORD }}
+        run: |
+          {
+            echo "storeFile=saucerline-upload.jks"
+            echo "storePassword=${SAUCERLINE_STORE_PASSWORD}"
+            echo "keyAlias=${SAUCERLINE_KEY_ALIAS}"
+            echo "keyPassword=${SAUCERLINE_KEY_PASSWORD}"
+          } > android/key.properties
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Build release AAB
+        run: flutter build appbundle --release
+
+      - name: Remove signing material
+        if: always()
+        run: rm -f android/app/saucerline-upload.jks android/key.properties
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: trayway-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+      - name: Upload AAB
+        uses: actions/upload-artifact@v7
+        with:
+          name: trayway-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
